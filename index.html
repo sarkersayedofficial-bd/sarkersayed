@@ -953,7 +953,7 @@
           <div class="speech-item"><q>Small steps taken every day will take you farther than big plans you never begin.</q><span class="by">- Sayed</span></div>
           <div class="speech-item"><q>Your results will come at their own pace. Your only job is to keep working.</q><span class="by">- Sayed</span></div>
           <div class="speech-item"><q>Failing an exam is information, not a verdict on who you are.</q><span class="by">- Sayed</span></div>
-          <div class="speech-item"><q>Dream big, but plan small. One focused hour today is worth more than a promise for tomorrow.</q><span class="by">- Sayed</span>
+          <div class="speech-item"><q>Dream big, but plan small. One focused hour today is worth more than a promise for tomorrow.</q><span class="by">- Sayed</span></div>
        <div class="speech-dots">
   <button type="button" class="active" aria-label="Show quote 1" aria-pressed="true"></button>
   <button type="button" aria-label="Show quote 2" aria-pressed="false"></button>
@@ -1721,70 +1721,96 @@
     tick();
   })();
 
+ 
   // Speech rotator
-(function(){
-  var box = document.getElementById('speech');
-  if(!box) return;
+  (function(){
+    var box = document.getElementById('speech');
+    if(!box) return;
 
-  var items = box.querySelectorAll('.speech-item');
-  var dots = box.querySelectorAll('.speech-dots button');
-  var i = 0, timer = null, hoverPause = false;
-  var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    var items = box.querySelectorAll('.speech-item');
+    var dots = box.querySelectorAll('.speech-dots button');
 
-  function show(n){
-    if(n === i) return;
+    if(items.length < 2 || items.length !== dots.length) return;
 
-    var prev = items[i];
-    prev.classList.remove('active');
-    prev.classList.add('out');
+    var i = 0;
+    var timer = null;
+    var hoverPause = false;
 
-    dots[i].classList.remove('active');
-    dots[i].setAttribute('aria-pressed', 'false');
+    var reduceMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    setTimeout(function(){
-      prev.classList.remove('out');
-    }, 520);
+    function show(n){
+      if(n < 0 || n >= items.length || n === i) return;
 
-    i = n;
-    items[i].classList.add('active');
-    dots[i].classList.add('active');
-    dots[i].setAttribute('aria-pressed', 'true');
-  }
+      var prev = items[i];
+      prev.classList.remove('active');
+      prev.classList.add('out');
 
-  function next(){
-    show((i + 1) % items.length);
-  }
+      dots[i].classList.remove('active');
+      dots[i].setAttribute('aria-pressed', 'false');
 
-  function start(){
-    stop();
-    if(items.length > 1){
+      setTimeout(function(){
+        prev.classList.remove('out');
+      }, 520);
+
+      i = n;
+
+      items[i].classList.add('active');
+      dots[i].classList.add('active');
+      dots[i].setAttribute('aria-pressed', 'true');
+    }
+
+    function paused(){
+      return hoverPause ||
+        box.contains(document.activeElement) ||
+        document.hidden;
+    }
+
+    function start(){
+      stop();
+
+      if(reduceMotion) return;
+
       timer = setInterval(function(){
-        if(!hoverPause) next();
+        if(!paused()){
+          show((i + 1) % items.length);
+        }
       }, 5000);
     }
-  }
 
-  function stop(){
-    if(timer){
-      clearInterval(timer);
-      timer = null;
+    function stop(){
+      if(timer){
+        clearInterval(timer);
+        timer = null;
+      }
     }
-  }
 
-  if(canHover){
-    box.addEventListener('mouseenter', function(){ hoverPause = true; });
-    box.addEventListener('mouseleave', function(){ hoverPause = false; });
-  }
+    if(window.matchMedia &&
+       window.matchMedia('(hover: hover)').matches){
 
-  dots.forEach(function(d, idx){
-    d.addEventListener('click', function(){
-      show(idx);
-      start();
+      box.addEventListener('mouseenter', function(){
+        hoverPause = true;
+      });
+
+      box.addEventListener('mouseleave', function(){
+        hoverPause = false;
+      });
+    }
+
+    dots.forEach(function(d, idx){
+      d.addEventListener('click', function(){
+        show(idx);
+      });
     });
-  });
 
-  start();
-})();
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden && !reduceMotion && !timer){
+        start();
+      }
+    });
+
+    start();
+  })();
 
   // Scroll reveal
   (function(){
