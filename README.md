@@ -16,7 +16,7 @@ Area Weather| Check weather information for towns, unions, and villages.| https:
 Expense Tracker| Track income, spending, budgets, and categories in the browser.| https://expances-tracker.netlify.app/
 BD GPA Calculator| Calculate SSC/HSC GPA and university CGPA using Bangladesh grading rules.| https://gpa-grading.netlify.app/
 Taka Converter| Convert Bangladeshi taka (BDT) into other currencies.| https://taka-converter.netlify.app/
-Easy OMR Scanner| A Bangla-interface tool for teachers to scan and check OMR answer sheets. This project is currently in testing.| https://easyomr.pages.dev/
+Easy OMR Scanner| A Bangla-interface tool for teachers to scan and check OMR answer sheets. This project is currently in Beta.| https://easyomr.pages.dev/
 
 About My Work
 
