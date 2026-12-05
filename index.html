@@ -834,12 +834,78 @@
 
   /* ---------- Gallery ---------- */
   .gallery{columns:3 260px;column-gap:14px;}
-  .g-item{
-    display:block;width:100%;margin:0 0 14px;padding:0;border:1px solid var(--border);border-radius:10px;
-    overflow:hidden;background:var(--surface);cursor:zoom-in;break-inside:avoid;
+
+.g-item{
+  display:block;
+  position:relative;
+  width:100%;
+  margin:0 0 14px;
+  padding:0;
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  background:var(--surface);
+  cursor:zoom-in;
+  break-inside:avoid;
+}
+
+.g-item img{
+  display:block;
+  width:100%;
+  height:auto;
+  transition:transform .4s ease,filter .3s ease;
+  filter:brightness(.92);
+}
+
+/* Capture by Sayed watermark */
+.g-item::after{
+  content:"Capture by Sayed";
+  position:absolute;
+  left:12px;
+  bottom:11px;
+  z-index:1;
+  padding:5px 9px 5px 31px;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:5px;
+  background:rgba(10,12,15,.58);
+  backdrop-filter:blur(5px);
+  color:#fff;
+  font:500 10px/1.2 'JetBrains Mono',monospace;
+  letter-spacing:.035em;
+  pointer-events:none;
+}
+
+/* Minimal camera icon */
+.g-item::before{
+  content:"";
+  position:absolute;
+  left:20px;
+  bottom:17px;
+  z-index:2;
+  width:13px;
+  height:10px;
+  border:1.25px solid #fff;
+  border-radius:2px;
+  box-sizing:border-box;
+  pointer-events:none;
+  background:radial-gradient(
+    circle at 50% 50%,
+    transparent 0 2px,
+    #fff 2.2px 2.8px,
+    transparent 3px
+  );
+}
+
+.g-item:hover img,
+.g-item:focus-visible img{
+  transform:scale(1.04);
+  filter:brightness(1.05);
+}
+
+.g-item:hover::after,
+.g-item:focus-visible::after{
+  background:rgba(10,12,15,.76);
   }
-  .g-item img{width:100%;height:auto;transition:transform .4s ease, filter .3s ease;filter:brightness(.92);}
-  .g-item:hover img,.g-item:focus-visible img{transform:scale(1.04);filter:brightness(1.05);}
   .lightbox{
     position:fixed;inset:0;z-index:130;background:rgba(5,6,8,0.96);display:none;
     align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
@@ -942,7 +1008,7 @@
         <div class="corner tl"></div>
         <div class="corner br"></div>
         <img src="/n-m-abu-sayed-sarker.jpg" alt="Portrait of N M Abu Sayed Sarker" width="900" height="900" fetchpriority="high">
-        <div class="photo-caption">Dhaka, Bangladesh</div>
+        <div class="photo-caption">Sylhet, Bangladesh</div>
       </div>
       <div class="speech" id="speech" aria-live="off">
         <div class="speech-stack">
