@@ -2213,6 +2213,59 @@
   })();
 
 </script>
+  
+<script>
+(function(){
+  var photos = [
+    {
+      src: '/n-m-abu-sayed-sarker.jpg',
+      location: 'Jaflong, Sylhet',
+      alt: 'Portrait at Jaflong, Sylhet'
+    },
+    {
+      src: '/hero-1-black-tshirt.webp',
+      location: 'Sada Pathor, Sylhet',
+      alt: 'Portrait in a black T-shirt at Sada Pathor'
+    },
+    {
+      src: '/hero-2-white-stone.webp',
+      location: 'Cumilla, Bangladesh',
+      alt: 'Portrait at a location in Cumilla'
+    },
+    {
+      src: '/hero-3-panjabi.webp',
+      location: 'Cumilla, Bangladesh',
+      alt: 'Portrait wearing a panjabi in Cumilla'
+    }
+  ];
+
+  var image = document.querySelector('.photo-frame img');
+  var caption = document.querySelector('.photo-caption');
+
+  if(!image || !caption) return;
+
+  var key = 'sayed_hero_photo_sequence';
+  var current = 0;
+
+  try {
+    current = parseInt(localStorage.getItem(key) || '0', 10);
+    if(!Number.isFinite(current) || current < 0 || current >= photos.length){
+      current = 0;
+    }
+
+    localStorage.setItem(key, String((current + 1) % photos.length));
+  } catch(e) {
+    current = 0;
+  }
+
+  var selected = photos[current];
+
+  image.src = selected.src;
+  image.alt = selected.alt;
+  caption.textContent = selected.location;
+})();
+</script>
+  
 
 <!--SV-JS--><script>
 (function(){
