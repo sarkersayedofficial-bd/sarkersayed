@@ -647,7 +647,7 @@
   .tl-desc{color:var(--muted);font-size:14.5px;max-width:560px;}
 
   /* ---------- Contact ---------- */
-  .contact-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;}
+ .contact-grid{display:block;max-width:760px;margin:0 auto;}
   .contact-info-card{
     background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:34px;
   }
@@ -1535,36 +1535,7 @@
       <h2 class="sec-title">Let's talk.</h2>
       <p>Open to speaking invitations, community work, or just a chat about projects.</p>
     </div>
-    <div class="contact-grid" data-reveal>
-      <div class="contact-info-card">
-        <div class="contact-row">
-          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div>
-          <div>
-            <div class="lbl">Email</div>
-            <a class="val" href="mailto:contact.sarkersayed@gmail.com">contact.sarkersayed@gmail.com</a>
-          </div>
-        </div>
-        <div class="contact-row">
-          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
-          <div>
-            <div class="lbl">Location</div>
-            <div class="val">Dhaka, Bangladesh</div>
-          </div>
-        </div>
-        <div class="contact-row">
-          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
-          <div>
-            <div class="lbl">Timezone</div>
-            <div class="val">BST (UTC+6)</div>
-          </div>
-        </div>
-        <div class="socials">
-          <a class="social-btn" href="https://www.instagram.com/its.sayeds/" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg>Instagram</a>
-          <a class="social-btn" href="https://wa.me/8801991382496" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.4-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg>WhatsApp</a>
-          <a class="social-btn" href="https://t.me/nmabusayed06" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.2L11 20l3-4.2 5 3.7z"/><path d="M9 13.2L21 4"/></svg>Telegram</a>
-          <a class="social-btn" href="https://m.me/nmabusayed" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11.2c0 2.6 1.3 4.8 3.3 6.3V21l3.2-1.8c.8.2 1.6.3 2.5.3 5 0 9-3.6 9-8.3S17 3 12 3z"/><path d="M7.5 13.5l3.2-3.4 2.4 2.2 3.4-2.9-3.2 3.5-2.4-2.2z"/></svg>Messenger</a>
-        </div>
-      </div>
+    
       <form id="contactForm">
         <div class="field">
           <label for="name">Name</label>
@@ -1579,10 +1550,16 @@
           <textarea id="message" required></textarea>
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send message</button>
-        <p class="form-note">Opens your email app with this message ready to send.</p>
+               <p class="form-note">Opens your email app with this message ready to send.</p>
       </form>
+
+      <div class="socials" data-reveal>
+        <a class="social-btn" href="https://www.instagram.com/its.sayeds/" target="_blank" rel="me noopener">Instagram</a>
+        <a class="social-btn" href="https://wa.me/8801991382496" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="social-btn" href="https://t.me/nmabusayed06" target="_blank" rel="me noopener">Telegram</a>
+        <a class="social-btn" href="https://m.me/nmabusayed" target="_blank" rel="noopener">Messenger</a>
+      </div>
     </div>
-  </div>
 </section>
 
 <footer>
