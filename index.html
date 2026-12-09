@@ -1008,10 +1008,17 @@ header{
 }
 @media(max-width:820px){
   .navlinks{
-    background:color-mix(in srgb,var(--surface) 76%,transparent) !important;
-    backdrop-filter:blur(22px) saturate(160%);
-    -webkit-backdrop-filter:blur(22px) saturate(160%);
+    background:var(--surface) !important;
+    backdrop-filter:blur(28px) saturate(160%);
+    -webkit-backdrop-filter:blur(28px) saturate(160%);
     border-bottom:1px solid var(--glass-border);
+    box-shadow:0 18px 35px rgba(0,0,0,.28);
+    isolation:isolate;
+  }
+
+  .navlinks a{
+    position:relative;
+    z-index:1;
   }
 }
 
