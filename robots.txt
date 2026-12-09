@@ -16,4 +16,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://sarkersayed.pages.dev/sitemap.xml
+Sitemap: https://sarkersayed.pages.dev/sitemap-new.xml
