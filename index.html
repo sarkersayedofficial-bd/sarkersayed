@@ -956,7 +956,115 @@
   @keyframes svrise{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:none;}}
   @media (prefers-reduced-motion:reduce){.used-by.on{animation:none;}}
   @media (max-width:640px){.footer-credit{text-align:left;}}
-/*/SV-CSS*/
+/* ---------- Glassmorphism theme ---------- */
+:root{
+  --glass-bg:rgba(255,255,255,.055);
+  --glass-border:rgba(255,255,255,.13);
+  --glass-shadow:0 12px 36px rgba(0,0,0,.16);
+}
+html[data-theme="light"]{
+  --glass-bg:rgba(255,255,255,.58);
+  --glass-border:rgba(255,255,255,.78);
+  --glass-shadow:0 12px 36px rgba(40,50,65,.09);
+}
+
+/* Main cards */
+.hl-card,
+.skill-card,
+.project-card,
+.contact-info-card,
+.folder,
+.folder-panel,
+.w-card,
+.v-card,
+.reader-panel,
+.speech{
+  background:var(--glass-bg) !important;
+  border:1px solid var(--glass-border) !important;
+  box-shadow:var(--glass-shadow);
+  backdrop-filter:blur(18px) saturate(145%);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+  transition:background .25s ease,border-color .25s ease,
+             box-shadow .25s ease,transform .25s ease;
+}
+
+/* Card hover */
+.hl-card:hover,
+.skill-card:hover,
+.project-card:hover,
+.folder:hover,
+.w-card:hover,
+.v-card:hover{
+  box-shadow:0 18px 42px rgba(0,0,0,.2);
+  border-color:color-mix(in srgb,var(--red) 48%,var(--glass-border)) !important;
+}
+
+/* Navigation and mobile menu */
+header{
+  background:color-mix(in srgb,var(--bg) 68%,transparent) !important;
+  border-bottom:1px solid var(--glass-border);
+  backdrop-filter:blur(22px) saturate(160%);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+}
+@media(max-width:820px){
+  .navlinks{
+    background:color-mix(in srgb,var(--surface) 76%,transparent) !important;
+    backdrop-filter:blur(22px) saturate(160%);
+    -webkit-backdrop-filter:blur(22px) saturate(160%);
+    border-bottom:1px solid var(--glass-border);
+  }
+}
+
+/* Folder / menu window */
+.folder-win{
+  background:rgba(5,6,8,.68);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.folder-bar{
+  background:var(--glass-bg);
+  border-bottom:1px solid var(--glass-border);
+}
+
+/* Gallery tiles */
+.g-item{
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+}
+
+/* Buttons and small controls */
+.btn,
+.theme-toggle,
+.navtoggle,
+.social-btn,
+.folder-close,
+.reader-close,
+.lb-close{
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.btn-ghost,
+.theme-toggle,
+.navtoggle,
+.social-btn{
+  background:var(--glass-bg);
+  border-color:var(--glass-border);
+}
+
+/* Tool rows */
+.tool-row:hover{
+  background:var(--glass-bg);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+
+/* Respect reduced motion */
+@media(prefers-reduced-motion:reduce){
+  .hl-card,.skill-card,.project-card,.folder,
+  .w-card,.v-card{
+    transition:none;
+  }
+}
 </style>
 </head>
 <body>
