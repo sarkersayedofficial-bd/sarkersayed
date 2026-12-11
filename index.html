@@ -5,6 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="A2mNdQDEWc2oOq7Tavd1v-8z62_JuysOSkA4QWX8LcE" />
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <script>
+(function(){
+  var photos = [
+    '/n-m-abu-sayed-sarker.jpg',
+    '/hero-1-black-tshirt.webp',
+    '/hero-2-white-stone.webp',
+    '/hero-3-panjabi.webp'
+  ];
+
+  var current = 0;
+
+  try {
+    current = parseInt(
+      localStorage.getItem('sayed_hero_photo_sequence') || '0',
+      10
+    );
+
+    if(!Number.isFinite(current) || current < 0 || current >= photos.length){
+      current = 0;
+    }
+
+    localStorage.setItem(
+      'sayed_hero_photo_sequence',
+      String((current + 1) % photos.length)
+    );
+  } catch(e) {
+    current = 0;
+  }
+
+  window.__sayedHeroPhotoIndex = current;
+
+  var preload = document.createElement('link');
+  preload.rel = 'preload';
+  preload.as = 'image';
+  preload.href = photos[current];
+  preload.setAttribute('fetchpriority', 'high');
+
+  document.head.appendChild(preload);
+})();
+</script>
 <title>N M Abu Sayed Sarker (এন এম আবু সায়ীদ সরকার) — Student & Hobby Developer</title>
 <meta name="description" content="N M Abu Sayed Sarker (এন এম আবু সায়ীদ সরকার) is a student from Dhaka, Bangladesh who builds small web tools as a hobby, helps manage online communities and speaks to students.">
 <meta property="og:type" content="website">
@@ -259,8 +299,12 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+<noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+</noscript>
+  <style>
   :root{
     --bg:#0A0C0F;
     --surface:#14171C;
@@ -1084,7 +1128,144 @@ header{
     -webkit-backdrop-filter:blur(4px);
   }
 }
+  /* Accessible text accent colours */
+:root{
+  --red-text:#FF6268;
+  --green-text:#35D07F;
+  --blue-text:#4DA3FF;
+}
 
+html[data-theme="light"]{
+  --red-text:#D81E26;
+  --green-text:#087A48;
+  --blue-text:#1769AA;
+}
+
+/* Red accent text */
+.navlinks a.active,
+.hero h1 .accent,
+.typed-line .cursor,
+.tag,
+.hl-card .num,
+.tool-row:hover .tool-name,
+.project-tagline,
+.tl-org,
+.contact-row a.val:hover,
+.w-meta{
+  color:var(--red-text);
+}
+
+/* Green accent text */
+.eyebrow,
+.typed-line .typed,
+.status.live{
+  color:var(--green-text);
+}
+
+/* Writing category labels */
+.v-card .v-tag{
+  color:var(--red-text);
+}
+
+.v-card[data-sub="Physics"] .v-tag{
+  color:var(--blue-text);
+}
+
+.v-card[data-sub="Chemistry"] .v-tag{
+  color:var(--amber);
+}
+
+.v-card[data-sub="Biology"] .v-tag{
+  color:var(--green-text);
+}
+/* Accessible touch targets */
+
+/* Header controls */
+.theme-toggle,
+.navtoggle{
+  width:48px;
+  height:48px;
+}
+
+/* Keep mobile menu below the taller navigation */
+@media(max-width:820px){
+  .navlinks{
+    top:81px;
+  }
+}
+
+/* Speech navigation */
+.speech-dots{
+  display:grid;
+  grid-template-columns:repeat(4,48px);
+  gap:4px;
+}
+
+.speech-dots button{
+  width:48px;
+  height:48px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:transparent;
+}
+
+.speech-dots button::before{
+  content:"";
+  display:block;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--border);
+  transition:background .3s,width .3s;
+}
+
+.speech-dots button.active{
+  width:48px;
+  background:transparent;
+  border-radius:50%;
+}
+
+.speech-dots button.active::before{
+  width:18px;
+  background:var(--red);
+  border-radius:6px;
+}
+
+/* Footer social icons */
+.footer-social a{
+  width:48px;
+  height:48px;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+}
+
+/* Other interactive controls */
+.social-btn,
+.vchip,
+.project-link,
+.footer-links a{
+  min-height:48px;
+}
+
+.project-link,
+.footer-links a{
+  display:inline-flex;
+  align-items:center;
+}
+
+/* Close buttons */
+.folder-close,
+.reader-close,
+.lb-close{
+  width:48px;
+  height:48px;
+  min-width:48px;
+  min-height:48px;
+}
 </style>
 </head>
 <body>
@@ -1113,7 +1294,7 @@ header{
     </div>
   </nav>
 </header>
-
+<main id="main-content">
 <section class="hero" style="border-top:none;padding-top:70px;">
   <div class="hero-bg" aria-hidden="true">
     <span class="orb orb-a"></span>
@@ -1699,7 +1880,7 @@ header{
 
     </div>
 </section>
-
+</main>
 <footer>
   <div class="wrap footer-inner">
     <div class="footer-links">
@@ -2359,19 +2540,11 @@ header{
 
   if(!image || !caption) return;
 
-  var key = 'sayed_hero_photo_sequence';
-  var current = 0;
+  var current = Number(window.__sayedHeroPhotoIndex);
 
-  try {
-    current = parseInt(localStorage.getItem(key) || '0', 10);
-    if(!Number.isFinite(current) || current < 0 || current >= photos.length){
-      current = 0;
-    }
-
-    localStorage.setItem(key, String((current + 1) % photos.length));
-  } catch(e) {
-    current = 0;
-  }
+if(!Number.isInteger(current) || current < 0 || current >= photos.length){
+  current = 0;
+}
 
   var selected = photos[current];
 
