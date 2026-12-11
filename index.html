@@ -809,6 +809,19 @@
   .reader{position:fixed;inset:0;z-index:120;background:rgba(5,6,8,0.96);display:none;justify-content:center;align-items:flex-start;padding:48px 20px;overflow-y:auto;}
   .reader.open{display:flex;}
   .reader-panel{position:relative;width:100%;max-width:720px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:44px 42px 48px;margin:auto 0;}
+  .reader-share-row{display:flex;justify-content:flex-end;margin-bottom:16px;}
+  .reader-share{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:40px;height:40px;padding:0;
+    border:1px solid var(--border);border-radius:50%;
+    background:transparent;color:var(--text);
+    cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .2s;
+  }
+  .reader-share:hover{
+    border-color:var(--red);background:rgba(229,35,43,.10);
+    color:var(--red);transform:translateY(-2px);
+  }
+  .reader-share:hover{border-color:var(--red);background:rgba(229,35,43,.08);}
   .reader-panel .w-meta{display:block;margin-bottom:12px;}
   .reader-panel h3{font-size:28px;line-height:1.3;margin-bottom:8px;}
   .reader-panel.bn h3{font-family:'Noto Serif Bengali','Hind Siliguri',serif;}
@@ -1245,6 +1258,23 @@ html[data-theme="light"]{
   min-width:48px;
   min-height:48px;
 }
+
+/* Essay card date alignment */
+.w-card .w-meta {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.w-card .w-date {
+  margin-left:auto;
+  color:rgba(255,255,255,.58);
+  font:500 10px/1.5 'JetBrains Mono',monospace;
+  letter-spacing:.035em;
+  text-transform:none;
+  white-space:nowrap;
+}
+
 </style>
 <style>
 
@@ -1283,6 +1313,71 @@ html[data-theme="light"]{
 }
 
 </style>
+<style>
+
+/* ---------- Writing / Essays ---------- */
+#writing .sec-head{max-width:760px;margin-bottom:38px;}
+.essay-list{display:grid;gap:26px;max-width:900px;}
+.essay-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:clamp(22px,4vw,38px);
+  position:relative;
+  overflow:hidden;
+  transition:border-color .25s ease,transform .25s ease;
+}
+.essay-card:hover{border-color:rgba(229,35,43,.48);transform:translateY(-2px);}
+.essay-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;margin-bottom:20px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.07em;color:var(--muted);
+}
+.essay-meta span{color:var(--red);font-weight:700;}
+.essay-card h3{
+  font-size:clamp(23px,3.2vw,32px);
+  line-height:1.45;margin:0 0 26px;color:var(--text);
+}
+.essay-body{color:var(--text-soft);font-size:16px;line-height:2;text-align:justify;}
+.essay-body p{margin:0 0 22px;}
+.essay-body p:last-child{margin-bottom:0;}
+.essay-quote{
+  position:relative;
+  margin:24px 0;padding:19px 21px;
+  border:1px solid var(--border);
+  border-left:3px solid var(--red);
+  background:var(--surface);
+  border-radius:4px 14px 14px 14px;
+  box-shadow:0 5px 18px rgba(0,0,0,.045);
+  color:var(--text);font-size:15px;line-height:1.85;
+}
+.essay-quote p{margin:0;}
+.essay-quote .essay-quote-original{
+  font-weight:600;color:var(--text);
+}
+.essay-quote .essay-quote-translation{
+  margin-top:12px;padding-top:11px;
+  border-top:1px solid var(--border);
+  color:var(--text-soft);font-size:14px;
+}
+
+.essay-signature{
+  margin-top:28px;padding-top:17px;
+  border-top:1px solid var(--border);
+  text-align:right;color:var(--muted);
+  font-family:'JetBrains Mono',monospace;font-size:12px;
+}
+@media(max-width:600px){
+  .essay-body{text-align:left;font-size:15.5px;line-height:1.9;}
+  .essay-card{padding:21px 18px;}
+  .essay-meta{font-size:10px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .essay-card{transition:none;}
+}
+
+</style>
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -1294,7 +1389,7 @@ html[data-theme="light"]{
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#work">Work</a></li>
-      <li><a href="#experience">Experience</a></li>
+<li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -1452,6 +1547,7 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
   </div>
 </section>
 
+
 <section id="skills">
   <div class="wrap">
     <div class="tag" data-reveal>Skills</div>
@@ -1535,14 +1631,14 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
         </button>
       </div>
       <div class="folder-slot">
-        <button class="folder" type="button" data-pane="written" data-name="What I have written" data-count="32 pieces" style="--d:1.4s">
+        <button class="folder" type="button" data-pane="written" data-name="What I have written" data-count="34 pieces" style="--d:1.4s">
           <svg class="folder-ico" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
             <path class="f-back" d="M6 20a6 6 0 0 1 6-6h20l8 9h44a6 6 0 0 1 6 6v37a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z"/>
             <g class="f-paper"><rect x="16" y="17" width="64" height="44" rx="3"/><g class="f-lines" stroke-width="1.6"><path d="M24 22h32M24 26h26M24 30h30"/></g></g>
             <g class="f-front"><path class="f-front-p" d="M6 38a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z"/><g class="f-glyph" stroke="#35D07F"><path d="M38 62l1.5-6L52 43.5a3 3 0 0 1 4.2 4.2L43.7 60z"/><path d="M36 64h22"/></g></g>
           </svg>
           <span class="folder-label">What I have written</span>
-          <span class="folder-meta">32 pieces</span>
+          <span class="folder-meta">34 pieces</span>
         </button>
       </div>
     </div>
@@ -1679,12 +1775,7 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
           <span class="w-excerpt bn">তোমার চোখে কাজল নয়,<br>একটা আস্ত রাত লেগে আছে—<br>যে রাতে আমি রোজ হারিয়ে যাই,<br>অথচ ভোরের কাছে ফেরার<br>কোনো তাগিদ অনুভব করি না।</span>
           <span class="w-read">Read →</span>
         </button>
-        <button class="w-card" type="button" data-w="w2">
-          <span class="w-meta">Short story · English · 3 parts</span>
-          <span class="w-title">Love Between the Lines</span>
-          <span class="w-excerpt">Love did not arrive like a storm.<br>It came quietly, like a sentence hidden between the lines of a book.</span>
-          <span class="w-read">Read →</span>
-        </button>
+
         <button class="w-card" type="button" data-w="w3">
           <span class="w-meta">Prose · Bangla</span>
           <span class="w-title bn">তোমাকে ভালোবাসি</span>
@@ -1698,19 +1789,38 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
         <span class="w-note">Inspired by Jibanananda Das’s “Banalata Sen”</span>
           <span class="w-read">Read →</span>
         </button>
-        <button class="w-card" type="button" data-w="w5">
-          <span class="w-meta">Essay · Bangla</span>
-          <span class="w-title bn">বাস্তবতা: চোখের দেখা, নাকি মনের ধোঁকা?</span>
-          <span class="w-excerpt bn">তুমি যে দুনিয়াটা এখন দেখতেছো—<br>এই ফোন, এই স্ক্রিন, এই জীবন—<br>যদি হঠাৎ জানো, এগুলোর কিছুই আসল না?<br>তাহলে তুমি কী করবে?</span>
-          <span class="w-read">Read →</span>
-        </button>
+
         <button class="w-card" type="button" data-w="w6">
           <span class="w-meta">Poem · Bangla</span>
           <span class="w-title bn">নীরব সময়ের প্রতিটি ক্ষণে</span>
           <span class="w-excerpt bn">নীরব সময়ের প্রতিটি ক্ষণে,<br>তোমার হাসি আলো ছড়ায়।<br>নির্মল বাঁক, এতই সুন্দর,<br>অন্ধকার রাতকে করে উজ্জ্বল।</span>
           <span class="w-read">Read →</span>
         </button>
-      </div>
+<button class="w-card" type="button" data-w="w2">
+          <span class="w-meta">Short story · English · 3 parts<span class="w-date">26 July 2025</span></span>
+          <span class="w-title">Love Between the Lines</span>
+          <span class="w-excerpt">Love did not arrive like a storm.<br>It came quietly, like a sentence hidden between the lines of a book.</span>
+          <span class="w-read">Read →</span>
+        </button>
+<button class="w-card" type="button" data-w="w8">
+        <span class="w-meta">Essay · Bangla<span class="w-date">17 January 2026</span></span>
+        <span class="w-title bn">সুখের যত কাছে যাই, তত দূরে সরে যায় কেন?</span>
+        <span class="w-excerpt bn">কত দিন ধরে যে ফোনটা কিনতে চাইছিলে, অবশেষে কিনলে। প্রথম দিন মনে হলো, হাতে একটা ছোট স্বপ্ন ধরে আছ। বারবার স্ক্রিনে চোখ বুলালে, ক্যামেরা দিয়ে অকারণে ছবি তুললে, ফোনটা টেবিলে রাখলেও বারবার হাত বাড়িয়ে দেখলে—এটা সত্যিই আমার? দ্বিতীয় দিনও দারুণ লাগল। তৃতীয় দিন থেকে একটা অদ্ভুত ব্যাপার ঘটল। ফোনটা এখন শুধু ফোন। আর মনে হতে শুরু করল, পরের জিনিসটা পেলে আরও ভালো লাগত।</span>
+        <span class="w-read">Read →</span>
+      </button>
+<button class="w-card" type="button" data-w="w5">
+          <span class="w-meta">Essay · Bangla<span class="w-date">28 April 2026</span></span>
+          <span class="w-title bn">বাস্তবতা: চোখের দেখা, নাকি মনের ধোঁকা?</span>
+          <span class="w-excerpt bn">তুমি যে দুনিয়াটা এখন দেখতেছো—<br>এই ফোন, এই স্ক্রিন, এই জীবন—<br>যদি হঠাৎ জানো, এগুলোর কিছুই আসল না?<br>তাহলে তুমি কী করবে?</span>
+          <span class="w-read">Read →</span>
+        </button>
+<button class="w-card" type="button" data-w="w7">
+        <span class="w-meta">Essay · Bangla<span class="w-date">11 December 2026</span></span>
+        <span class="w-title bn">ব্যর্থতা মানেই কি সব শেষ, নাকি নতুন জীবনের শিক্ষা?</span>
+        <span class="w-excerpt bn">রেজাল্টের রাত। ফোনটা হাতে নিয়ে বসে আছি, কিন্তু কাউকে ফোন করার ইচ্ছা করছে না। ঘরের ফ্যানের শব্দটাও আজ বেশি জোরে শোনাচ্ছে। বাইরে শহর হয়তো আগের মতোই চলছে—কেউ আনন্দ করছে, কেউ ঘুমিয়ে পড়েছে। কিন্তু আমার ঘরে সময় যেন থেমে গেছে। ফোনের স্ক্রিনে সেই ফলাফলটা আছে, আর আমি বারবার সেটার দিকে তাকিয়ে একটা প্রশ্নের উত্তর খুঁজছি—আমিই কি শুধু পারলাম না?</span>
+        <span class="w-read">Read →</span>
+      </button>
+</div>
       <div class="verse-head">
         <h3 class="verse-title">Love lines with science</h3>
         <div class="verse-filters" role="group" aria-label="Filter love lines">
@@ -1836,6 +1946,28 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
 <p>তোমার হাসির সুর, যেন সুরেলা গান,<br>আনে সুখ আর শান্তি।<br>তোমার চোখে, সত্যিকারের এক ঝিলিক,<br>প্রকাশ করে আমার ভালোবাসা।</p>
 <p>প্রতিটি হাসিতে, হৃদয় উড়ে যায়,<br>এক ভালোবাসা যা চিরকাল বাড়ে।<br>তোমার উপস্থিতিতে, আমি খুঁজে পাই শান্তি,<br>এই ভালোবাসা যা কখনো শেষ হবে না।</p>
       </template>
+      <template id="w7" data-title="ব্যর্থতা মানেই কি সব শেষ, নাকি নতুন জীবনের শিক্ষা?" data-meta="Essay · Bangla · 11 December 2026" data-bn="1" data-note="">
+<time>11 December 2026</time>
+      </div>
+
+      <div class="essay-body">
+        <p>রেজাল্টের রাত। ফোনটা হাতে নিয়ে বসে আছি, কিন্তু কাউকে ফোন করার ইচ্ছা করছে না। ঘরের ফ্যানের শব্দটাও আজ বেশি জোরে শোনাচ্ছে। বাইরে শহর হয়তো আগের মতোই চলছে—কেউ আনন্দ করছে, কেউ ঘুমিয়ে পড়েছে। কিন্তু আমার ঘরে সময় যেন থেমে গেছে। ফোনের স্ক্রিনে সেই ফলাফলটা আছে, আর আমি বারবার সেটার দিকে তাকিয়ে একটা প্রশ্নের উত্তর খুঁজছি—আমিই কি শুধু পারলাম না?</p><p>ব্যর্থতার সবচেয়ে কঠিন অংশটা ফলাফল নয়। কঠিন অংশটা হলো সেই নীরবতা, যেখানে তুমি নিজের সঙ্গে একা হয়ে যাও। অন্য সবাই এগিয়ে গেছে—এই ভাবনাটা ভেতরে একটা ছোট, ঠান্ডা ঘর বানিয়ে ফেলে। সেই ঘরে ঢুকে আমরা নিজেদের বিচার করতে শুরু করি। একটা পরীক্ষায় খারাপ করা মানে কি আমি অযোগ্য? একটা সুযোগ হারানো মানে কি আমার পুরো ভবিষ্যৎ শেষ? একটা কাজে ব্যর্থ হওয়া মানে কি আমি সবসময় ব্যর্থ থাকব?</p><p>এই প্রশ্নগুলোর উত্তর আমরা তখন জানি না। আমরা শুধু জানি, বুকের ভেতরে একটা চাপ আছে, আর গলা পর্যন্ত কিছু একটা আটকে আছে। কেউ পাশে এসে বললে, &quot;মন খারাপ করো না&quot;, তখন আরও খারাপ লাগে। কারণ তারা জানে না, এই ব্যর্থতা আমার কাছে শুধু একটা ফলাফল নয়। এটা একটা আয়না। এই আয়নায় আমি নিজেকে দেখছি—অসম্পূর্ণ, পিছিয়ে পড়া, অন্যদের চেয়ে কম।</p><p>কিন্তু একটু সময় পেরোলে একটা সত্যি বুঝতে পারি—ব্যর্থতা একটা ঘটনা, আর আমরা সেটাকে একটা পরিচয় বানিয়ে ফেলি। ঘটনা আর পরিচয়ের মধ্যে পার্থক্যটা ছোট, কিন্তু খুব গুরুত্বপূর্ণ। &quot;আমি এই পরীক্ষায় ভালো করতে পারিনি&quot; আর &quot;আমি কখনোই ভালো করতে পারব না&quot;—এই দুই বাক্যের মধ্যে আকাশ-পাতাল তফাত। প্রথমটা একটা অধ্যায়। দ্বিতীয়টা পুরো বইটাকে এক পাতায় শেষ করে দেয়।</p><p>আমি যখন নিজের ব্যর্থতাগুলোর দিকে ফিরে তাকাই, তখন দেখি—সবচেয়ে বড় পরিবর্তনগুলো এসেছে সেই জায়গাগুলো থেকেই, যেখানে আমি নিজেকে অসম্পূর্ণ মনে করেছি। সফলতার দিনগুলো আমাকে এগিয়ে নিয়েছে, কিন্তু ব্যর্থতার দিনগুলো আমাকে থামিয়ে প্রশ্ন করতে শিখিয়েছে। আমি কী চাই? আমি কেন এই পথে এসেছি? আমি কি অন্যদের মতো এগোতে চাই, নাকি আমার নিজের একটা পথ আছে?</p><p>Marcus Aurelius লিখেছিলেন:</p><blockquote class="essay-quote">
+  <p class="essay-quote-original">&quot;The impediment to action advances action. What stands in the way becomes the way.&quot;</p>
+  <p class="essay-quote-translation">অর্থাৎ, &quot;কর্মের পথে যে বাধা আসে, তা-ই কর্মকে এগিয়ে নেয়। যা পথে দাঁড়ায়, তা-ই পথ হয়ে ওঠে।&quot;</p>
+</blockquote><p>কথাটা প্রথমে বিরক্তিকর শোনায়। কষ্টের মধ্যেই কষ্টকে সুন্দর বানানোর কী দরকার? কিন্তু তিনি আসলে সহজ একটা কথা বলছিলেন—রাস্তায় পাথর পড়লে আমরা থেমে যাই, অভিশাপ দিই, ফিরে যেতে চাই। কিন্তু কখনো কখনো সেই পাথরটার গায়ে ভর দিয়েই আমরা উঁচু জায়গায় উঠি। ব্যর্থতাও তাই। এটা আমাদের থামিয়ে দেয়, কিন্তু একই সঙ্গে জিজ্ঞেস করে—তুমি এখন কোন পথে যাবে?</p><p>আমার জীবনে ব্যর্থতার সবচেয়ে বড় শিক্ষা এটাই—সেটা আমাকে আমার নিজের গল্প থেকে বের করে দেয়নি, বরং গল্পটাকে আরও সত্যি করেছে। যখন সবকিছু ঠিকঠাক চলে, তখন আমরা ভাবি আমরা কত শক্তিশালী। কিন্তু যখন কিছু ভেঙে যায়, তখন দেখা যায় আমাদের ভেতরে কী আছে। কে আমাদের পাশে থাকে, কোন কথাটা আমাদের সত্যিই আঘাত করে, আর কোনটা শুধু অহংকারের আঘাত—এসব ব্যর্থতার আলোতেই স্পষ্ট হয়।</p><p>Friedrich Nietzsche লিখেছিলেন:</p><blockquote class="essay-quote">
+  <p class="essay-quote-original">&quot;Was mich nicht umbringt, macht mich stärker.&quot;</p>
+  <p class="essay-quote-translation">অর্থাৎ, &quot;যা আমাকে মারে না, তা আমাকে আরও শক্ত করে।&quot;</p>
+</blockquote><p>কথাটা শুনতে খুব সহজ, কিন্তু ব্যর্থতার ভেতরে থাকা মানুষের কাছে এটা মাঝে মাঝে ফাঁকা শোনায়। কারণ কষ্ট কষ্টই। তাকে সুন্দর বানিয়ে ফেলার কী দরকার? সব কষ্টের পেছনে কোনো বড় শিক্ষা থাকে—এটা বলা ঠিক হবে না। কখনো কষ্ট শুধু কষ্ট। কখনো ব্যর্থতা শুধু ব্যর্থতা।</p><p>তবু একটা জিনিস ঘটে। কষ্ট আমাদের ভেতরে এমন একটা জায়গা খুলে দেয়, যা সুখের দিনে বন্ধ থাকে। আমরা নিজেদের দুর্বলতা দেখতে পাই। আমরা বুঝতে পারি, আমরা যতটা ভেবেছিলাম ততটা নিয়ন্ত্রণ আমাদের হাতে নেই। আর এই বোঝাপড়াটাই এক ধরনের শক্তি। যে মানুষটা জানে সে ভাঙতে পারে, সে আর ভাঙার ভয়ে পুরো জীবন থেমে থাকে না।</p><p>জাপানি শিল্পে একটা সুন্দর প্রথা আছে—কিনৎসুগি। ভাঙা পাত্র ফেলে দেওয়া হয় না; সোনা মিশিয়ে জোড়া লাগানো হয়। তারপর সেই ফাটলের দাগটাই পাত্রের সবচেয়ে দৃশ্যমান, সবচেয়ে সুন্দর অংশ হয়ে ওঠে। কিনৎসুগি শুধু মেরামতের কৌশল নয়; এটা একটা দর্শন—অসম্পূর্ণতা আর ভাঙনের মধ্যেও সৌন্দর্য থাকে।</p><p>ব্যর্থতার ক্ষেত্রেও ব্যাপারটা এমন। আমাদের ভেতরের ফাটলগুলো মুছে ফেলা যায় না। কিন্তু সেগুলোকে লুকিয়ে না রেখে যদি স্বীকার করি, তখন সেই ফাটলই আমাদের গল্পের অংশ হয়ে যায়। যে মানুষটা কখনো হারেনি, তার গল্পে হয়তো উত্তেজনা আছে, কিন্তু গভীরতা নেই। আর যে মানুষটা ভেঙে আবার জোড়া লেগেছে, তার গল্পে অন্যরা নিজের জীবন খুঁজে পায়।</p><p>আমি এখনো আমার অনাকাঙ্ক্ষিত সেই রেজাল্টের রাতটাকে পুরোপুরি ভুলতে পারিনি। রাতটা কেটে গেল অনিদ্রায়। কিন্তু পরদিন সকালে আমি নিজেকে নতুন করে আবিষ্কার করলাম—আমি ঠিক করলাম, কষ্টগুলো ওই রাতেই ফেলে আসব। সবকিছু আবার প্রথম থেকে শুরু করলাম। দুই বছরের ফেলে আসা ভুলগুলো তো আর বদলানো যাবে না। কিন্তু সেগুলো থেকে পাওয়া শিক্ষাটুকু সঙ্গে নিয়ে নতুন জীবনের দিকে এগিয়ে যাওয়াটাই আমার কাছে সবচেয়ে ভালো সিদ্ধান্ত মনে হয়েছিল। মাঝে মাঝে মনে হয়, সেই রাতটাই আমাকে নতুন করে দেখতে শিখিয়েছে। আমি হয়তো তখন বুঝিনি, কিন্তু সেই ব্যর্থতা আমার ভেতরে একটা দরজা খুলে দিয়েছিল। তার পেছনে হয়তো অন্য একটা ঘর ছিল—যেখানে আমি কম ভয় পাই, কম তুলনা করি, আর নিজের গল্পটা নিজের মতো করে লিখতে শিখি।</p><p>তাই আজ যদি তুমি এমন একটা রাতে বসে থাকো, নিজেকে বলো—এটা তোমার গল্পের শেষ পাতা নয়। এটা মাঝের একটা অধ্যায়। যেটা না থাকলে গল্পটা এত গভীর হতো না। হয়তো এই অধ্যায়টা পড়তে ভালো লাগছে না। হয়তো তুমি এটা পেরিয়ে যেতে চাও। কিন্তু কিছু অধ্যায় না পড়লে গল্পের শেষটা ঠিকমতো বোঝা যায় না।</p><p>তোমার ব্যর্থতা তোমাকে সংজ্ঞায়িত করে না। তোমার ব্যর্থতা শুধু তোমাকে একটা প্রশ্ন করে—এখন তুমি কী করবে?</p>
+      </div>
+      </template>
+      <template id="w8" data-title="সুখের যত কাছে যাই, তত দূরে সরে যায় কেন?" data-meta="Essay · Bangla · 17 January 2026" data-bn="1" data-note="">
+<time>17 January 2026</time>
+      </div>
+
+      <div class="essay-body">
+        <p>কত দিন ধরে যে ফোনটা কিনতে চাইছিলে, অবশেষে কিনলে। প্রথম দিন মনে হলো, হাতে একটা ছোট স্বপ্ন ধরে আছ। বারবার স্ক্রিনে চোখ বুলালে, ক্যামেরা দিয়ে অকারণে ছবি তুললে, ফোনটা টেবিলে রাখলেও বারবার হাত বাড়িয়ে দেখলে—এটা সত্যিই আমার? দ্বিতীয় দিনও দারুণ লাগল। তৃতীয় দিন থেকে একটা অদ্ভুত ব্যাপার ঘটল। ফোনটা এখন শুধু ফোন। আর মনে হতে শুরু করল, পরের জিনিসটা পেলে আরও ভালো লাগত।</p><p>এই জায়গাটাতেই সুখের সবচেয়ে বড় ফাঁদটা লুকিয়ে আছে। আমরা ভাবি, নির্দিষ্ট একটা জিনিস পেলে সুখী হব। পরীক্ষায় ভালো ফল, চাকরি, গাড়ি, বাড়ি, বিয়ে—প্রতিটা লক্ষ্যের পরে আবার একটা ফাঁকা জায়গা থেকে যায়। আমরা ভাবি, এটা শেষ লক্ষ্য। কিন্তু পৌঁছানোর পর দেখা যায়, দিগন্ত আরও দূরে সরে গেছে।</p><p>মনোবিজ্ঞানে এই প্রবণতাকে বলে hedonic treadmill—আনন্দের দৌড়। আমরা নতুন জিনিসে খুব দ্রুত অভ্যস্ত হয়ে যাই। যে জিনিসটা একদিন স্বপ্ন ছিল, সেটাই কয়েকদিন পর সাধারণ হয়ে যায়। তারপর মন আবার পরের জিনিসের দিকে তাকায়। ফলে সুখ যেন একটা চলন্ত সিঁড়ি—তুমি উঠছ, কিন্তু সিঁড়িটাও চলছে। তুমি যতই এগোও, দূরত্বটা একই থাকে।</p><p>আমার নিজের জীবনে এই দৌড়ের অনেক চিহ্ন আছে। ছোটবেলায় ভাবতাম, একটা নির্দিষ্ট ফল পেলে সব ঠিক হয়ে যাবে। পরে দেখা গেল, ফল পেয়েও মন ভালো থাকল না। কারণ তখন নতুন একটা তুলনা এসে দাঁড়িয়েছে। অন্যদের ফল, অন্যদের সুযোগ, অন্যদের জীবন। আমরা নিজের অগ্রগতি দেখি না; অন্যদের অগ্রগতির সঙ্গে নিজেরটাকে মিলিয়ে দেখি।</p><p>এই তুলনাটাই সুখকে আরও দূরে ঠেলে দেয়। কারণ সুখ তখন আর নিজের জীবনের অনুভূতি থাকে না; সে হয়ে যায় অন্যদের জীবনের সঙ্গে একটা প্রতিযোগিতা। তুমি নিজের ঘরে বসে আছ, কিন্তু মন অন্যদের ঘরের জানালা দিয়ে উঁকি দিচ্ছে। আর যত উঁকি দাও, নিজের ঘরটা তত ছোট লাগে।</p><p>কিন্তু সুখ কি তাহলে শুধু একটা মোহ? Aristotle তা মনে করতেন না। তাঁর মতে, সুখ মানে মুহূর্তের আনন্দ নয়। তিনি সুখকে বলেছেন eudaimonia—নিজের সম্ভাবনাকে পুরোপুরি বিকশিত করে ভালোভাবে বেঁচে থাকা। অর্থাৎ, সুখ কোনো একক বিজয়ের পুরস্কার নয়; এটা একটা জীবনযাপনের ধরন। তুমি কী করছ, কেন করছ, আর সেই কাজে তুমি নিজের কোন অংশটা বাড়িয়ে তুলছ—সুখের প্রশ্নটা আসলে সেখানেই।</p><p>এই জায়গায় Aristotle আর আমাদের দৈনন্দিন জীবনের একটা বড় পার্থক্য আছে। আমরা সুখকে খুঁজি বাইরে—একটা জিনিস, একটা পদ, একটা স্বীকৃতিতে। তিনি বলছেন, সুখ তোমার ভেতরে কীভাবে বেড়ে উঠছে, তার ওপর নির্ভর করে। তুমি যদি এমন কিছু করো, যা তোমাকে আরও ধৈর্যশীল, আরও সৃজনশীল, আরও মানুষের কাছাকাছি করে তোলে—তাহলে সেই কাজটা তোমাকে ভেতর থেকে ভরিয়ে তোলে। আর যদি এমন কিছু করো, যা শুধু অন্যদের চোখে ভালো দেখায়, তাহলে সেটা তোমাকে কখনো পুরোপুরি ভরাতে পারে না।</p><p>Viktor Frankl-এর কথা এখানে খুব প্রাসঙ্গিক। নাৎসি বন্দিশিবিরের ভয়ংকর অভিজ্ঞতা থেকে ফিরে তিনি লিখেছিলেন, সুখকে সরাসরি লক্ষ্য বানিয়ে দৌড়ালে সে পালিয়ে যায়। বরং জীবনের কোনো অর্থ বা উদ্দেশ্যের পেছনে ছুটলে সুখ পাশ থেকে এসে দাঁড়ায়। এটা ঠিক তেমন—তুমি যদি ঘুমানোর জন্য জোর করো, ঘুম আসে না। কিন্তু একটা ভালো বই পড়তে পড়তে ঘুম নিজে থেকেই চলে আসে। সুখও অনেকটা তাই। সে সরাসরি ডাকলে আসে না; অর্থপূর্ণ কিছু করার সময় পাশে বসে থাকে।</p><p>Frankl আরও একটা কথা বলেছিলেন—মানুষের শেষ স্বাধীনতা হলো, পরিস্থিতি যাই হোক, সে তার মনোভাব বেছে নিতে পারে। এটা খুব সহজ কথা নয়। কষ্টের মধ্যে থাকলে মনে হয়, আমাদের হাতে কিছুই নেই। কিন্তু অন্তত একটা জিনিস আমাদের হাতে থাকে—আমরা সেই কষ্টকে কী অর্থ দেব, তা আমরা বেছে নিতে পারি।</p><p>আমার নিজের জীবনে সুখের সবচেয়ে পরিষ্কার মুহূর্তগুলো কোনো বড় অর্জনের সঙ্গে জড়িয়ে নেই। একটা প্রিয় কাজ করতে করতে সময় হারিয়ে ফেলার অনুভূতি, কারও জন্য ছোট একটা কাজ করতে পারার তৃপ্তি, কিংবা এমন একজন মানুষের সঙ্গে কথা বলা, যার কাছে নিজেকে ব্যাখ্যা করতে হয় না—এসবই আমাকে বেশি ভরিয়ে তোলে। ওই মুহূর্তগুলোতে আমি ভবিষ্যতের কোনো জিনিসের অপেক্ষায় থাকি না। শুধু বর্তমানে থাকি।</p><p>আমি যখন কারও সঙ্গে কথা বলি, যখন কেউ আমার লেখা পড়ে কিছু বলে, যখন কোনো ছোট সমস্যার সমাধান করতে পারি—তখন মনে হয়, এই কাজগুলোই আমাকে ভেতর থেকে একটু একটু করে গড়ে তুলছে। এগুলো কোনো বড় পুরস্কার নয়। কিন্তু এগুলোই আমাকে মনে করায়, আমি শুধু ফলাফলের জন্য বাঁচছি না। আমি বাঁচছি সেই কাজগুলোর জন্যও, যেগুলো করতে গিয়ে আমি নিজেকে একটু বেশি ভালোবাসি।</p><p>তাই হয়তো প্রশ্নটা একটু বদলানো দরকার। “কীসে আমি সুখী হব?”—এই প্রশ্নটা আমাদের বারবার পরের জিনিসের দিকে ঠেলে দেয়। তার বদলে যদি জিজ্ঞেস করি, “কীসের জন্য আমি বাঁচছি?” তখন উত্তরটা অন্য রকম হতে শুরু করে। কারণ সুখ কোনো গন্তব্য নয়। এটা সেই পথের পাশে জ্বলে থাকা আলো, যেটা আমরা অর্থপূর্ণ কিছু করার সময় নিজের অজান্তেই দেখতে পাই।</p><p>আমি এখনো মাঝে মাঝে পরের জিনিসটার কথা ভাবি। এখনো মনে হয়, এটা পেলে হয়তো সব ঠিক হয়ে যাবে। কিন্তু এখন আমি জানি, সেই “পেলে”-র পরে আরেকটা “পেলে” অপেক্ষা করে। তাই হয়তো সুখের আসল রহস্য এই নয়—আরও কী পাওয়া যায়। আসল রহস্য হলো, যা আছে তার মধ্যে কীভাবে পুরোপুরি থাকা যায়।</p><p>আর সেটা শিখতে গেলে হয়তো আমাদের প্রশ্নটা বদলাতে হবে। “আমি কী পেলে সুখী হব?” না। “আমি কীভাবে বাঁচলে এই জীবনটা অর্থপূর্ণ হবে?”</p>
+      </div>
+      </template>
     </div>
   </div>
 </div>
@@ -1843,6 +1975,16 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Reader" tabindex="-1">
   <button class="reader-close" type="button" aria-label="Close">✕</button>
   <article class="reader-panel">
+    <div class="reader-share-row">
+      <button class="reader-share" id="readerShare" type="button" aria-label="Share writing" title="Share">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"/>
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>
+        </svg>
+      </button>
+    </div>
     <span class="w-meta" id="rMeta"></span>
     <h3 id="rTitle"></h3>
     <p class="w-note" id="rNote"></p>
@@ -1905,7 +2047,7 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
       <h2 class="sec-title">Let's talk.</h2>
       <p>Open to speaking invitations, community work, or just a chat about projects.</p>
     </div>
-    
+
       <form id="contactForm">
         <div class="field">
           <label for="name">Name</label>
@@ -1923,7 +2065,7 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
                <p class="form-note">Opens your email app with this message ready to send.</p>
       </form>
 
-      
+
 <div class="socials" data-reveal>
   <a class="social-btn" href="https://www.instagram.com/its.sayeds/" target="_blank" rel="me noopener" aria-label="Instagram">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg>
@@ -2155,7 +2297,7 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
     tick();
   })();
 
- 
+
   // Speech rotator
   (function(){
     var box = document.getElementById('speech');
@@ -2275,7 +2417,7 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
     window.location.href = 'mailto:contact.sarkersayed@gmail.com?subject=' + subject + '&body=' + body;
   });
 
- 
+
   // Folders, photo viewer and reader
   (function(){
     var win = document.getElementById('folderWin');
@@ -2419,6 +2561,7 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
         if(!t) return;
 
         readerOpener = document.activeElement;
+        reader.dataset.shareId = card.id;
 
         document.getElementById('rTitle').textContent =
           t.getAttribute('data-title');
@@ -2450,6 +2593,62 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
 
     reader.querySelector('.reader-close')
       .addEventListener('click', closeReader);
+
+    var readerShare = document.getElementById('readerShare');
+    var shareToast = document.getElementById('toast');
+    var shareToastTimer;
+
+    readerShare.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+
+      var shareId = reader.dataset.shareId;
+      if(!shareId) return;
+
+      var shareUrl =
+        location.origin + location.pathname + location.search +
+        '#' + shareId;
+
+      function showShareMessage(message){
+        if(!shareToast) return;
+        shareToast.textContent = message;
+        shareToast.classList.add('show');
+        clearTimeout(shareToastTimer);
+        shareToastTimer = setTimeout(function(){
+          shareToast.classList.remove('show');
+        }, 2200);
+      }
+
+      function fallbackCopy(){
+        var field = document.createElement('textarea');
+        field.value = shareUrl;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+
+        var copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch(error) {}
+
+        field.remove();
+        showShareMessage(
+          copied ? 'Writing link copied!' : 'Could not copy link.'
+        );
+      }
+
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(shareUrl)
+          .then(function(){
+            showShareMessage('Writing link copied!');
+          })
+          .catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    });
 
     // Stagger order for items inside each folder
     [
@@ -2586,9 +2785,9 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
   })();
 
 </script>
-  
 
-  
+
+
 
 <!--SV-JS--><script>
 (function(){
@@ -2651,5 +2850,112 @@ if(!Number.isInteger(current) || current < 0 || current >= photos.length){
   } else hit();
 })();
 </script><!--/SV-JS-->
+
+<!-- Shareable Work Card Links -->
+<script>
+(function () {
+  var projects = document.querySelectorAll('#pane-done .project-card');
+  var photos = document.querySelectorAll('#pane-captured .g-item');
+  var writings = document.querySelectorAll(
+    '#pane-written .w-card, #pane-written .v-card'
+  );
+
+  projects.forEach(function (card, index) {
+    card.id = 'project-' + (index + 1);
+  });
+
+  photos.forEach(function (card, index) {
+    card.id = 'photo-' + (index + 1);
+  });
+
+  writings.forEach(function (card, index) {
+    card.id = 'writing-' + (index + 1);
+  });
+
+  var win = document.getElementById('folderWin');
+  if (!win) return;
+
+  var panes = document.querySelectorAll('.folder-pane');
+  var folderInfo = {
+    captured: {
+      name: 'What I have captured',
+      count: '22 photos'
+    },
+    done: {
+      name: 'What I have done',
+      count: '6 projects'
+    },
+    written: {
+      name: 'What I have written',
+      count: '34 pieces'
+    }
+  };
+
+  function openSharedCard() {
+    var hash = location.hash.slice(1);
+    var target = null;
+    var pane = null;
+
+    var match = /^(project|photo)-([1-9]\d*)$/.exec(hash);
+
+    if (match) {
+      var type = match[1];
+      var number = Number(match[2]);
+
+      if (type === 'project') {
+        target = document.getElementById('project-' + number);
+        pane = 'done';
+      } else {
+        target = document.getElementById('photo-' + number);
+        pane = 'captured';
+      }
+    } else {
+      var writingMatch = /^writing-(3[0-4]|[12]\d|[1-9])$/.exec(hash);
+
+      if (writingMatch) {
+        target = document.getElementById('writing-' + writingMatch[1]);
+        pane = 'written';
+      }
+    }
+
+    if (!target || !pane) return;
+
+    panes.forEach(function (item) {
+      item.classList.toggle('active', item.id === 'pane-' + pane);
+    });
+
+    document.getElementById('fName').textContent =
+      folderInfo[pane].name;
+
+    document.getElementById('fCount').textContent =
+      folderInfo[pane].count;
+
+    win.classList.remove('closing');
+    win.classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    setTimeout(function () {
+      if (target.isConnected && win.classList.contains('open')) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+
+        if(target.classList.contains('w-card')){
+          setTimeout(function(){
+            if(target.isConnected && win.classList.contains('open')){
+              target.click();
+            }
+          }, 350);
+        }
+      }
+    }, 450);
+  }
+
+  window.addEventListener('hashchange', openSharedCard);
+  openSharedCard();
+})();
+</script>
+
 </body>
 </html>
