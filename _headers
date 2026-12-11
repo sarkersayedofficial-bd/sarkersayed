@@ -1,0 +1,108 @@
+/*.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/*.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/.well-known/ard.json
+  Content-Type: application/ard+json
+  Cache-Control: public, max-age=86400
+
+/01-sunset-behind-power-lines-purple-and-orange-sky.8535c5750a.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/02-patterned-clouds-over-rooftops-at-sunset.e7afd1ad15.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/03-white-clouds-in-a-deep-blue-sky.ad61e61f83.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/04-crescent-moon-in-the-evening-sky.e36ed45ea8.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/05-orange-dusk-sky-behind-power-lines-and-a-pylon.3c80548a9c.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/06-calm-lake-with-trees-and-buildings-on-the-far-shore.a980da68a4.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/07-sunset-over-a-road-beside-a-tea-garden.7156fcac46.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/08-a-small-stream-winding-through-green-hills-at-dusk.b8bdf0aea7.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/09-a-tall-tree-above-tea-bushes-under-a-blue-evening-sky.1c0729e18b.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/10-tree-branches-framing-a-green-field-at-dusk.63a63a1ed9.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/11-dark-tree-branches-over-a-wet-green-field-under-a-cloudy-sky.3b5fe22cc6.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/12-red-sun-setting-seen-from-a-moving-train-window.63eed69e40.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/13-foggy-morning-over-treetops.11c80560ad.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/14-orange-purple-sunset-horizon.84f5879fe4.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/15-sunset-framed-by-window.e157dd8c87.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/16-small-white-flowers-on-weathered-surface.ef966dd725.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/17-pink-clouds-at-sunset.f3db282ec0.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/18-red-sun-under-dramatic-clouds.5acfc09c43.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/19-palm-tree-among-green-grass.ee3d415d06.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/20-looking-up-through-green-tree-canopy.1a2fb0a54e.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/21-moon-behind-night-clouds.a68471975f.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/22-green-tree-branches-against-blue-sky.e95d77ec29.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/area-weather-screenshot.99fb8330b4.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/bd-gpa-screenshot.0781c057ef.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/easy-omr-screenshot.75325aca6b.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/expense-tracker-screenshot.d05b1b7388.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/hero-1-black-tshirt.9a06528053.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/hero-2-white-stone.7db2a2a161.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/hero-3-panjabi.2ef81156d7.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/n-m-abu-sayed-sarker.e0128e8feb.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/photo-resizer-tool-screenshot.b8292e717f.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/taka-converter-screenshot.85f5633f59.webp
+  Cache-Control: public, max-age=31536000, immutable
