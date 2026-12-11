@@ -3,10 +3,10 @@
 
 > Official personal portfolio of N M Abu Sayed Sarker, also known as Sayed Sarker, a student and hobby web developer from Bangladesh.
 
-Website: https://sarkersayed.pages.dev/
-Primary language: English
-Additional language: Bengali
-Location stated on portfolio: Dhaka, Bangladesh
+- Website: [Official Portfolio](https://sarkersayed.pages.dev/)
+- Primary language: English
+- Additional language: Bengali
+- Location: Dhaka, Bangladesh
 
 ## About
 
@@ -15,29 +15,35 @@ N M Abu Sayed Sarker creates small web tools as a hobby, works with online commu
 ## Projects
 
 ### Photo Resizer
-Website: https://photo-re-size.netlify.app/
+[Open Photo Resizer](https://photo-re-size.netlify.app/)
+
 A browser-based tool for resizing, cropping and compressing photos and signatures.
 
 ### Area Weather
-Website: https://weather-areas.netlify.app/
+[Open Area Weather](https://weather-areas.netlify.app/)
+
 A weather tool for locations including towns and villages.
 
 ### Expense Tracker
-Website: https://expances-tracker.netlify.app/
+[Open Expense Tracker](https://expances-tracker.netlify.app/)
+
 A browser-based income and expense tracker.
 
 ### BD GPA Calculator
-Website: https://gpa-grading.netlify.app/
+[Open BD GPA Calculator](https://gpa-grading.netlify.app/)
+
 A GPA calculator for SSC, HSC and university grading.
 
 ### Taka Converter
-Website: https://taka-converter.netlify.app/
+[Open Taka Converter](https://taka-converter.netlify.app/)
+
 A currency conversion tool for Bangladeshi taka.
 
 ### Easy OMR Scanner
-Website: https://easyomr.pages.dev/
+[Open Easy OMR Scanner](https://easyomr.pages.dev/)
+
 A Bangla-interface tool for teachers to scan and check OMR answer sheets. Currently in testing.
 
 ## Contact
 
-Official portfolio: https://sarkersayed.pages.dev/
+[Official Portfolio](https://sarkersayed.pages.dev/)
